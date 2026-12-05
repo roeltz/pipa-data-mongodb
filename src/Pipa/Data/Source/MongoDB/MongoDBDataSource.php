@@ -149,7 +149,7 @@ class MongoDBDataSource implements DataSource, DocumentDataSource {
 		$this->connection->{$this->db}->{$criteria->collection->name}->remove($query, array('safe'=>true));		
 	}
 	
-	function mapReduce(Criteria $criteria, $map, $reduce, $finalize = null, array $scope = null) {
+	function mapReduce(Criteria $criteria, $map, $reduce, $finalize = null, ?array $scope = null) {
 		$command = array(
 			'mapReduce'=>$criteria->collection->name,
 			'map'=>new MongoCode($map),
